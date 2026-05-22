@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vértice Financial — Portal de Agentes</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f9f6f1; }
+    #root { min-height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useRef, useCallback } = React;
+
+    /* ══ DATOS ══ */
+    const WMA_SECTIONS = [
+      {
+        title: "Información Personal",
+        fields: [
+          { id: "firstName",     label: "Primer Nombre",            type: "text",   required: true },
+          { id: "lastName",      label: "Apellido",                 type: "text",   required: true },
+          { id: "idPassport",    label: "ID / Pasaporte",           type: "text",   required: true },
+          { id: "dob",           label: "Fecha de Nacimiento",      type: "date",   required: true },
+          { id: "gender",        label: "Sexo",                     type: "select", required: true,  options: ["M","F"] },
+          { id: "language",      label: "Idioma",                   type: "select", required: true,  options: ["English","Spanish"] },
+        ],
+      },
+      {
+        title: "Dirección",
+        fields: [
+          { id: "addressType",   label: "Tipo de Dirección",        type: "select", required: true,  options: ["Residencia","Negocio"], span: true },
+          { id: "address",       label: "Dirección",                type: "text",   required: true,  span: true },
+          { id: "city",          label: "Ciudad",                   type: "text",   required: true },
+          { id: "state",         label: "Estado",                   type: "text",   required: true },
+          { id: "postalCode",    label: "Código Postal",            type: "text",   required: true },
+          { id: "country",       label: "País",                     type: "text",   required: true,  defaultValue: "USA" },
+        ],
+      },
+      {
+        title: "Contacto",
+        fields: [
+          { id: "phonePrimary",  label: "Teléfono Principal",       type: "tel",    required: true },
+          { id: "phoneOther",    label: "Teléfono Alternativo",     type: "tel",    required: false },
+          { id: "email",         label: "Correo Electrónico",       type: "email",  required: true,  span: true },
+        ],
+      },
+      {
+        title: "Información Bancaria",
+        fields: [
+          { id: "accountHolder", label: "Titular de la Cuenta",    type: "text",   required: true,  span: true },
+          { id: "bankName",      label: "Banco y Dirección",       type: "text",   required: true,  span: true },
+          { id: "swiftAba",      label: "SWIFT / ABA",             type: "text",   required: true },
+          { id: "accountNumber", label: "Número de Cuenta",        type: "text",   required: true },
+        ],
+      },
+      {
+        title: "Plan de Comisiones",
+        fields: [
+          { id: "commAnnual",    label: "Anuales-Multiviajes (%)", type: "number", required: false },
+          { id: "commCorp",      label: "Corporativo (%)",         type: "number", required: false },
+          { id: "commLarga",     label: "Larga Estadía (%)",       type: "number", required: false },
+          { id: "commEstud",     label: "Estudiantil (%)",         type: "number", required: false },
+          { id: "commDias",      label: "Viajes por Días (%)",     type: "number", required: false },
+        ],
+      },
+    ];
+
+    const W9_SECTIONS = [
+      {
+        title: "Identificación",
+        fields: [
+          { id: "name",         label: "Nombre (como en tu declaración de impuestos)", type: "text",   required: true,  span: true },
+          { id: "businessName", label: "Nombre de Negocio / DBA (si aplica)",          type: "text",   required: false, span: true },
+          { id: "taxClass",     label: "Clasificación Federal",                         type: "select", required: true,  span: true,
+            options: ["Individual/sole proprietor or single-member LLC","C Corporation","S Corporation","Partnership","Trust/estate","LLC"] },
+        ],
+      },
+      {
+        title: "Dirección",
+        fields: [
+          { id: "address",      label: "Dirección (número, calle, apto)",  type: "text", required: true,  span: true },
+          { id: "cityStateZip", label: "Ciudad, Estado y ZIP",             type: "text", required: true,  span: true },
+        ],
+      },
+      {
+        title: "Número de Identificación (TIN)",
+        fields: [
+          { id: "ssn", label: "Social Security Number (SSN)",        type: "text", required: false, placeholder: "XXX-XX-XXXX" },
+          { id: "ein", label: "Employer Identification Number (EIN)", type: "text", required: false, placeholder: "XX-XXXXXXX" },
+        ],
+      },
+    ];
+
+    const STEPS = ["Formulario", "Datos", "Firma", "Exportar"];
+
+    const C = {
+      red:"#8b0000", redBg:"#fff5f5", white:"#ffffff",
+      border:"#e2dbd0", text:"#1c1917", muted:"#78716c",
+      success:"#15803d", warn:"#92400e", warnBg:"#fffbeb", warnBd:"#fcd34d",
+      blue:"#1e40af",
+    };
+
+    const T = {
+      title:  { fontSize:21, fontWeight:700, color:"#1c1917", margin:"0 0 5px" },
+      sub:    { fontSize:13, color:"#78716c", fontFamily:"sans-serif", margin:"0 0 22px" },
+      label:  { fontSize:11, fontWeight:700, color:"#78716c", fontFamily:"sans-serif", letterSpacing:".06em", textTransform:"uppercase" },
+      err:    { fontSize:11, color:"#dc2626", fontFamily:"sans-serif" },
+      btnRow: { display:"flex", justifyContent:"space-between", marginTop:28, gap:12 },
+      btnP:   { background:"#8b0000", color:"#fff", border:"none", borderRadius:10, padding:"12px 30px", fontSize:14, fontWeight:700, fontFamily:"sans-serif", cursor:"pointer", letterSpacing:".04em", boxShadow:"0 4px 14px rgba(139,0,0,.25)" },
+      btnS:   { background:"transparent", color:"#78716c", border:"1.5px solid #e2dbd0", borderRadius:10, padding:"12px 24px", fontSize:14, fontFamily:"sans-serif", cursor:"pointer" },
+    };
+
+    const iStyle = (err) => ({
+      border:`1.5px solid ${err?"#dc2626":"#e2dbd0"}`,
+      borderRadius:8, padding:"9px 13px", fontSize:14,
+      fontFamily:"sans-serif", color:"#1c1917",
+      background:err?"#fef2f2":"#fafaf7",
+      outline:"none", width:"100%", boxSizing:"border-box",
+    });
+
+    function buildHTML(form, sections, data, sigData, today, todayShort) {
+      const sectionsHTML = sections.map(sec => `
+        <div class="section">
+          <div class="sec-title">${sec.title.toUpperCase()}</div>
+          <table>${sec.fields.map(f => `
+            <tr><td class="lbl">${f.label}</td><td class="val">${data[f.id]||"—"}</td></tr>`).join("")}
+          </table>
+        </div>`).join("");
+
+      return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<title>${form==="wma"?"WMA Registro Agente":"W-9 Contribuyente"}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;color:#1c1917;background:#fff;max-width:820px;margin:0 auto}
+.header{background:#8b0000;color:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:center}
+.ht{font-size:15px;font-weight:700}.hs{font-size:9px;opacity:.75;font-family:sans-serif;margin-top:3px}
+.hb{text-align:right}.hbn{font-size:13px;font-weight:700}.hbs{font-size:9px;opacity:.7;font-family:sans-serif}
+.body{padding:22px 28px}.section{margin-bottom:18px}
+.sec-title{font-size:9px;font-weight:700;font-family:sans-serif;letter-spacing:.1em;color:#8b0000;border-bottom:1.5px solid #8b0000;padding-bottom:4px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse}
+tr:nth-child(even) td{background:#f9f6f1}
+td{padding:5px 8px;font-size:10px;vertical-align:top;border-bottom:1px solid #e2dbd0}
+.lbl{font-weight:700;color:#78716c;width:42%;font-family:sans-serif}.val{color:#1c1917}
+.sig{margin-top:24px;border:1px solid #e2dbd0;border-radius:8px;padding:16px 20px;background:#f9f6f1;display:flex;gap:40px;align-items:flex-end;page-break-inside:avoid}
+.si{flex:1}.sl{border-bottom:1px solid #1c1917;min-height:72px;display:flex;align-items:flex-end;padding-bottom:4px}
+.sc{font-size:8px;color:#78716c;font-family:sans-serif;margin-top:4px}
+.footer{margin-top:18px;font-size:8px;color:#b0a99f;font-family:sans-serif;text-align:center;border-top:1px solid #e2dbd0;padding-top:10px}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:.5in;size:letter}}
+</style></head><body>
+<div class="header">
+  <div><div class="ht">${form==="wma"?"PLANILLA DE REGISTRO DE AGENTES":"FORM W-9 — TAXPAYER IDENTIFICATION"}</div>
+  <div class="hs">${form==="wma"?"World Medic Assist · 2893 Executive Park Dr Suite 203, Weston FL 33325":"Request for Taxpayer Identification Number and Certification · IRS"}</div></div>
+  <div class="hb"><div class="hbn">Vértice Financial</div><div class="hbs">verticefinancialusa.com</div></div>
+</div>
+<div class="body">
+  ${sectionsHTML}
+  <div class="sig">
+    <div class="si">
+      <div class="sl">${sigData?`<img src="${sigData}" style="height:60px;display:block"/>`:""}</div>
+      <div class="sc">Firma del Agente / Agent Signature</div>
+    </div>
+    <div class="si" style="max-width:180px">
+      <div class="sl" style="font-size:11px;padding-bottom:6px">${todayShort}</div>
+      <div class="sc">Fecha / Date</div>
+    </div>
+  </div>
+  <div class="footer">Generado digitalmente el ${today} · Vértice Financial · neriosocorroinsurance@gmail.com</div>
+</div>
+</body></html>`;
+    }
+
+    /* ══ COMPONENTE PRINCIPAL ══ */
+    function AgentPortal() {
+      const [step, setStep]       = useState(0);
+      const [form, setForm]       = useState(null);
+      const [data, setData]       = useState({});
+      const [errors, setErrors]   = useState({});
+      const [signed, setSigned]   = useState(false);
+      const [sigData, setSigData] = useState(null);
+      const [copied, setCopied]   = useState(false);
+      const [dlDone, setDlDone]   = useState(false);
+
+      const canvasRef  = useRef(null);
+      const lastPos    = useRef(null);
+      const drawingRef = useRef(false);
+      const dlRef      = useRef(null);
+
+      const today      = new Date().toLocaleDateString("es-US", { year:"numeric", month:"long", day:"numeric" });
+      const todayShort = new Date().toLocaleDateString("es-US");
+      const sections   = form === "wma" ? WMA_SECTIONS : W9_SECTIONS;
+      const allFields  = sections.flatMap(s => s.fields);
+      const agentName  = form === "wma"
+        ? `${data.firstName||""} ${data.lastName||""}`.trim()
+        : data.name || "Agente";
+
+      const setField = useCallback((id, val) => setData(prev => ({...prev,[id]:val})), []);
+
+      const getXY = (e, c) => {
+        const r = c.getBoundingClientRect();
+        const src = e.touches ? e.touches[0] : e;
+        return { x:(src.clientX-r.left)*(c.width/r.width), y:(src.clientY-r.top)*(c.height/r.height) };
+      };
+      const onDown = useCallback((e) => {
+        e.preventDefault();
+        const c = canvasRef.current; if (!c) return;
+        drawingRef.current = true;
+        lastPos.current = getXY(e, c);
+      }, []);
+      const onMove = useCallback((e) => {
+        e.preventDefault();
+        if (!drawingRef.current) return;
+        const c = canvasRef.current; if (!c) return;
+        const ctx = c.getContext("2d");
+        const pos = getXY(e, c);
+        ctx.beginPath(); ctx.moveTo(lastPos.current.x, lastPos.current.y);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.strokeStyle="#1c1917"; ctx.lineWidth=2.4;
+        ctx.lineCap="round"; ctx.lineJoin="round"; ctx.stroke();
+        lastPos.current = pos;
+        setSigned(true);
+      }, []);
+      const onUp = useCallback(() => {
+        drawingRef.current = false;
+        if (canvasRef.current) setSigData(canvasRef.current.toDataURL("image/png"));
+      }, []);
+      const clearSig = useCallback(() => {
+        const c = canvasRef.current; if (!c) return;
+        c.getContext("2d").clearRect(0,0,c.width,c.height);
+        setSigned(false); setSigData(null);
+      }, []);
+
+      const validate = () => {
+        if (step===2 && !signed) { setErrors({_sig:"Debes firmar antes de continuar."}); return false; }
+        if (step===1) {
+          const err = {};
+          allFields.forEach(f => { if (f.required && !data[f.id]) err[f.id]="Requerido"; });
+          if (Object.keys(err).length) { setErrors(err); return false; }
+        }
+        setErrors({}); return true;
+      };
+      const next  = () => { if (validate()) setStep(s => Math.min(s+1, STEPS.length-1)); };
+      const back  = () => { setErrors({}); setStep(s => Math.max(s-1,0)); };
+      const reset = () => { setStep(0); setForm(null); setData({}); setErrors({}); setSigned(false); setSigData(null); setCopied(false); setDlDone(false); };
+
+      const downloadFile = () => {
+        const html = buildHTML(form, sections, data, sigData, today, todayShort);
+        const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+        const url  = URL.createObjectURL(blob);
+        const a    = dlRef.current;
+        a.href = url;
+        a.download = form==="wma" ? "WMA_Registro_Agente.html" : "W9_Contribuyente.html";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        setDlDone(true);
+      };
+
+      const copyToClipboard = () => {
+        const text =
+          `FORMULARIO: ${form==="wma"?"WMA Planilla de Agentes":"W-9 IRS"}\n` +
+          `Agente: ${agentName}\nFecha: ${today}\n\n` +
+          `====== DATOS ======\n` +
+          allFields.map(f=>`${f.label}: ${data[f.id]||"—"}`).join("\n") +
+          `\n\nFirmado digitalmente el ${todayShort}\nVértice Financial Agent Portal`;
+
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).then(() => setCopied(true));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          try { document.execCommand("copy"); setCopied(true); } catch(_) {}
+          document.body.removeChild(ta);
+        }
+      };
+
+      return (
+        <div style={{minHeight:"100vh", background:"linear-gradient(160deg,#f9f6f1 0%,#ede8de 100%)", fontFamily:"'Palatino Linotype','Book Antiqua',Palatino,serif"}}>
+
+          <a ref={dlRef} style={{display:"none"}} aria-hidden="true" />
+
+          {/* Header */}
+          <div style={{background:C.red,color:"#fff",padding:"18px 28px",display:"flex",alignItems:"center",justifyContent:"space-between",boxShadow:"0 4px 24px rgba(139,0,0,.35)"}}>
+            <div>
+              <div style={{fontSize:17,fontWeight:700,letterSpacing:".03em"}}>Vértice Financial — Portal de Agentes</div>
+              <div style={{fontSize:11,opacity:.7,fontFamily:"sans-serif",letterSpacing:".08em",marginTop:2}}>REGISTRO Y FIRMA DIGITAL DE DOCUMENTOS</div>
+            </div>
+            <div style={{fontSize:26}}>📋</div>
+          </div>
+
+          {/* Stepper */}
+          <div style={{display:"flex",padding:"24px 28px 0",maxWidth:720,margin:"0 auto"}}>
+            {STEPS.map((label,i) => (
+              <div key={i} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",position:"relative"}}>
+                {i < STEPS.length-1 && <div style={{position:"absolute",top:15,left:"50%",width:"100%",height:2,background:i<step?C.success:C.border,zIndex:0}} />}
+                <div style={{width:30,height:30,borderRadius:"50%",zIndex:1,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"sans-serif",fontSize:12,fontWeight:700,background:i<step?C.success:i===step?C.red:"#d6cfc4",color:i<=step?"#fff":"#999",boxShadow:i===step?"0 0 0 4px rgba(139,0,0,.2)":"none"}}>
+                  {i < step ? "✓" : i+1}
+                </div>
+                <span style={{fontSize:10,marginTop:5,fontFamily:"sans-serif",color:i===step?C.red:C.muted,fontWeight:i===step?700:400,textAlign:"center"}}>{label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Card */}
+          <div style={{background:C.white,borderRadius:16,boxShadow:"0 8px 40px rgba(0,0,0,.08)",padding:"32px 28px",maxWidth:720,margin:"22px auto 40px",border:`1px solid ${C.border}`}}>
+
+            {/* PASO 0 */}
+            {step===0 && (
+              <div>
+                <h2 style={T.title}>Selecciona el documento</h2>
+                <p style={T.sub}>El agente completará y firmará digitalmente el formulario seleccionado.</p>
+                <div style={{display:"flex",flexDirection:"column",gap:14}}>
+                  {[
+                    {key:"wma",badge:"WORLD MEDIC ASSIST",bc:C.red, title:"Planilla de Registro de Agentes",desc:"Registro en base de datos + datos bancarios + plan de comisiones."},
+                    {key:"w9", badge:"IRS · FORM W-9",    bc:C.blue,title:"Request for Taxpayer ID Number", desc:"Requerido para reportar comisiones al IRS. Incluye TIN / SSN / EIN."},
+                  ].map(opt => (
+                    <div key={opt.key} onClick={()=>setForm(opt.key)}
+                      style={{border:`2px solid ${form===opt.key?C.red:C.border}`,borderRadius:14,padding:"20px 22px",cursor:"pointer",background:form===opt.key?C.redBg:"#fafaf7",boxShadow:form===opt.key?"0 4px 20px rgba(139,0,0,.12)":"none"}}>
+                      <span style={{display:"inline-block",background:opt.bc,color:"#fff",fontSize:10,fontFamily:"sans-serif",fontWeight:700,padding:"3px 10px",borderRadius:20,letterSpacing:".08em",marginBottom:8}}>{opt.badge}</span>
+                      <div style={{fontSize:16,fontWeight:700,color:C.text,marginBottom:4}}>{opt.title}</div>
+                      <div style={{fontSize:13,color:C.muted,fontFamily:"sans-serif"}}>{opt.desc}</div>
+                    </div>
+                  ))}
+                </div>
+                <div style={T.btnRow}><span/><button style={{...T.btnP,opacity:form?1:.35}} disabled={!form} onClick={next}>Continuar →</button></div>
+              </div>
+            )}
+
+            {/* PASO 1 */}
+            {step===1 && (
+              <div>
+                <h2 style={T.title}>{form==="wma"?"Información del Agente":"Datos del Contribuyente"}</h2>
+                <p style={T.sub}>Los campos marcados con * son obligatorios.</p>
+                {sections.map((sec,si) => (
+                  <div key={si} style={{marginBottom:24}}>
+                    <div style={{fontSize:11,fontWeight:700,color:C.red,fontFamily:"sans-serif",letterSpacing:".1em",textTransform:"uppercase",borderBottom:`2px solid ${C.red}`,paddingBottom:6,marginBottom:14}}>{sec.title}</div>
+                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                      {sec.fields.map(f => (
+                        <div key={f.id} style={{gridColumn:f.span?"1/-1":undefined,display:"flex",flexDirection:"column",gap:4}}>
+                          <label style={T.label}>{f.label}{f.required&&<span style={{color:C.red}}> *</span>}</label>
+                          {f.type==="select" ? (
+                            <select style={iStyle(errors[f.id])} value={data[f.id]||""} onChange={e=>setField(f.id,e.target.value)}>
+                              <option value="">Seleccionar…</option>
+                              {f.options.map(o=><option key={o} value={o}>{o}</option>)}
+                            </select>
+                          ) : (
+                            <input type={f.type} style={iStyle(errors[f.id])} value={data[f.id]??f.defaultValue??""} placeholder={f.placeholder||""} onChange={e=>setField(f.id,e.target.value)} />
+                          )}
+                          {errors[f.id] && <span style={T.err}>{errors[f.id]}</span>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <div style={T.btnRow}>
+                  <button style={T.btnS} onClick={back}>← Atrás</button>
+                  <button style={T.btnP} onClick={next}>Continuar →</button>
+                </div>
+              </div>
+            )}
+
+            {/* PASO 2 */}
+            {step===2 && (
+              <div>
+                <h2 style={T.title}>Firma Digital</h2>
+                <p style={T.sub}>Dibuja tu firma en el recuadro con el mouse o el dedo.</p>
+                <div style={{background:C.warnBg,border:`1px solid ${C.warnBd}`,borderRadius:10,padding:"12px 16px",marginBottom:22,fontFamily:"sans-serif",fontSize:13,color:C.warn}}>
+                  ⚠️ Al firmar certificas que toda la información es verdadera bajo pena de perjurio.
+                </div>
+                <div style={{border:`2px dashed ${errors._sig?"#dc2626":C.border}`,borderRadius:12,background:"#fafaf7",position:"relative",overflow:"hidden",touchAction:"none",cursor:"crosshair"}}>
+                  <canvas ref={canvasRef} width={720} height={180} style={{display:"block",width:"100%"}}
+                    onMouseDown={onDown} onMouseMove={onMove} onMouseUp={onUp} onMouseLeave={onUp}
+                    onTouchStart={onDown} onTouchMove={onMove} onTouchEnd={onUp} />
+                  {!signed && <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",pointerEvents:"none",textAlign:"center",color:"#ccc",fontFamily:"sans-serif",fontSize:13}}>✍️ Dibuja tu firma aquí</div>}
+                </div>
+                {errors._sig && <p style={{...T.err,marginTop:8}}>{errors._sig}</p>}
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:10}}>
+                  <button style={{...T.btnS,padding:"7px 18px",fontSize:12}} onClick={clearSig}>🗑 Borrar firma</button>
+                  <span style={{fontFamily:"sans-serif",fontSize:12,color:C.muted}}>Fecha: {todayShort}</span>
+                </div>
+                {signed && <div style={{marginTop:10,fontSize:12,fontFamily:"sans-serif",color:C.success}}>✅ Firma capturada correctamente</div>}
+                <div style={T.btnRow}>
+                  <button style={T.btnS} onClick={back}>← Atrás</button>
+                  <button style={{...T.btnP,opacity:signed?1:.35}} disabled={!signed} onClick={next}>Confirmar Firma →</button>
+                </div>
+              </div>
+            )}
+
+            {/* PASO 3 */}
+            {step===3 && (
+              <div>
+                <div style={{textAlign:"center",marginBottom:24}}>
+                  <div style={{width:72,height:72,borderRadius:"50%",background:"#dcfce7",display:"flex",alignItems:"center",justifyContent:"center",fontSize:30,margin:"0 auto 12px"}}>✅</div>
+                  <h2 style={{...T.title,textAlign:"center"}}>¡Formulario Firmado!</h2>
+                  <p style={{...T.sub,textAlign:"center",margin:0}}>Firmado el {today}</p>
+                </div>
+
+                <div style={{background:"#f0fdf4",border:"1px solid #86efac",borderRadius:12,padding:"14px 18px",fontFamily:"sans-serif",fontSize:13,marginBottom:20}}>
+                  <strong style={{color:C.success,display:"block",marginBottom:6}}>📋 Resumen:</strong>
+                  {allFields.slice(0,6).map(f=>(
+                    <div key={f.id} style={{marginBottom:2,color:C.text}}><strong>{f.label}:</strong> {data[f.id]||"—"}</div>
+                  ))}
+                  <div style={{marginTop:5,color:C.text}}><strong>Firma:</strong> ✅ Capturada</div>
+                  <div style={{color:C.text}}><strong>Fecha:</strong> {todayShort}</div>
+                </div>
+
+                <div style={{background:"#fafaf7",border:`1px solid ${C.border}`,borderRadius:12,padding:"18px 20px",marginBottom:14}}>
+                  <div style={{fontFamily:"sans-serif",fontSize:13,fontWeight:700,color:C.text,marginBottom:6}}>⬇ Opción 1 — Descargar documento</div>
+                  <div style={{fontFamily:"sans-serif",fontSize:12,color:C.muted,marginBottom:12}}>
+                    Descarga el archivo, ábrelo en Chrome/Safari e imprime con <strong>Ctrl+P → Guardar como PDF</strong>.
+                  </div>
+                  <button onClick={downloadFile}
+                    style={{...T.btnP,width:"100%",fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",gap:8,background:dlDone?C.success:C.red}}>
+                    {dlDone?"✅ Descargado — abre el archivo .html":"⬇ Descargar Formulario (.html)"}
+                  </button>
+                </div>
+
+                <div style={{background:"#fafaf7",border:`1px solid ${C.border}`,borderRadius:12,padding:"18px 20px",marginBottom:14}}>
+                  <div style={{fontFamily:"sans-serif",fontSize:13,fontWeight:700,color:C.text,marginBottom:6}}>📋 Opción 2 — Copiar datos y enviar por email</div>
+                  <div style={{fontFamily:"sans-serif",fontSize:12,color:C.muted,marginBottom:8}}>
+                    Copia el resumen al portapapeles y pégalo en un email a <strong style={{color:C.blue}}>neriosocorroinsurance@gmail.com</strong>
+                  </div>
+                  <button onClick={copyToClipboard}
+                    style={{...T.btnP,width:"100%",fontSize:14,display:"flex",alignItems:"center",justifyContent:"center",gap:8,background:copied?C.success:C.red}}>
+                    {copied?"✅ ¡Copiado! Ahora pégalo en tu email":"📋 Copiar datos al portapapeles"}
+                  </button>
+                  <div style={{marginTop:14,background:"#fff",border:`1px solid ${C.border}`,borderRadius:8,padding:"12px 14px",fontFamily:"monospace",fontSize:11,color:"#555",whiteSpace:"pre-wrap",maxHeight:180,overflowY:"auto",lineHeight:1.6}}>
+{`FORMULARIO: ${form==="wma"?"WMA Planilla de Agentes":"W-9 IRS"}
+Agente: ${agentName}
+Fecha: ${today}
+
+====== DATOS ======
+${allFields.map(f=>`${f.label}: ${data[f.id]||"—"}`).join("\n")}
+
+Firmado digitalmente el ${todayShort}
+Vértice Financial Agent Portal`}
+                  </div>
+                </div>
+
+                <button style={{...T.btnS,width:"100%",marginTop:4}} onClick={reset}>+ Registrar Otro Agente</button>
+              </div>
+            )}
+
+          </div>
+
+          <div style={{textAlign:"center",paddingBottom:28,fontFamily:"sans-serif",fontSize:11,color:"#bbb"}}>
+            Vértice Financial © {new Date().getFullYear()} · Sistema de Registro Digital de Agentes
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<AgentPortal />);
+  </script>
+</body>
+</html>
