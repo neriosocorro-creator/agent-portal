@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gastos Finales – Pregunta directa (9:16)</title>
+<style>
+  :root{--navy:#0A1A33;--navy2:#13325E;--gold:#F6C343;--green:#2BB673;--red:#E5484D;--white:#F7F9FC;--muted:#AFC0DA}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+  body{font-family:Inter,"Noto Color Emoji",sans-serif;color:var(--white)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+  #bg{position:absolute;inset:-200px;background:
+      radial-gradient(900px 900px at var(--gx,50%) var(--gy,30%),rgba(246,195,67,.16),transparent 60%),
+      radial-gradient(1200px 1000px at 50% 110%,#1C4A86 0%,transparent 60%),
+      linear-gradient(180deg,#0A1A33 0%,#0E2547 55%,#0A1A33 100%)}
+  #grid{position:absolute;inset:0;opacity:.07;background-image:
+      linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+      background-size:90px 90px}
+  #progress{position:absolute;left:0;top:0;height:12px;background:var(--gold);width:0}
+  #brand{position:absolute;top:150px;left:0;right:0;text-align:center;font-weight:700;font-size:34px;letter-spacing:4px;color:var(--muted)}
+  #brand b{color:var(--gold)}
+  .scene{position:absolute;left:60px;right:60px;top:250px;height:940px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0;text-align:center}
+  .a{will-change:transform,opacity}
+  .pill{display:inline-block;padding:14px 34px;border-radius:60px;background:var(--gold);color:var(--navy);font-weight:900;font-size:40px;letter-spacing:3px}
+  .h1{font-weight:900;font-size:104px;line-height:1.02;letter-spacing:-1px}
+  .h2{font-weight:800;font-size:76px;line-height:1.1}
+  .h3{font-weight:700;font-size:56px;line-height:1.15;color:var(--muted)}
+  .gold{color:var(--gold)} .green{color:var(--green)} .red{color:var(--red)}
+  .card{background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.14);border-radius:36px;padding:34px 40px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .row{display:flex;align-items:center;gap:34px;width:100%;text-align:left}
+  .row .t{font-weight:800;font-size:62px;line-height:1.1}
+  .ico{flex:0 0 auto}
+  .hl{position:relative;display:inline-block}
+  .hl i{position:absolute;left:-6px;bottom:4px;height:22px;background:var(--gold);opacity:.9;border-radius:6px;z-index:-1;width:0}
+  .strike{position:relative;display:inline-block}
+  .strike i{position:absolute;left:-10px;top:52%;height:12px;background:var(--red);border-radius:6px;width:0}
+  #subs{position:absolute;left:50px;right:50px;top:1215px;height:280px;display:flex;align-items:center;justify-content:center}
+  #subbox{background:rgba(3,10,24,.72);border-radius:30px;padding:22px 34px;font-weight:800;font-size:70px;line-height:1.18;text-align:center;max-width:980px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  #subbox span{color:rgba(247,249,252,.62)}
+  #subbox span.said{color:#fff}
+  #subbox span.now{color:var(--gold)}
+  #disc{position:absolute;left:70px;right:70px;top:1515px;text-align:center;font-size:25px;line-height:1.35;color:rgba(175,192,218,.85);opacity:0}
+  .wa{display:flex;align-items:center;gap:26px;background:var(--green);color:#fff;border-radius:90px;padding:30px 56px;font-weight:900;font-size:62px;box-shadow:0 0 0 0 rgba(43,182,115,.6),0 24px 50px rgba(0,0,0,.4)}
+  .stamp{border:8px solid var(--gold);color:var(--gold);font-weight:900;font-size:64px;letter-spacing:4px;padding:10px 40px;border-radius:18px;transform:rotate(-6deg)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="grid"></div>
+  <div id="progress"></div>
+  <div id="brand">GASTOS FINALES · <b>NERIO SOCORRO</b></div>
+
+  <!-- S1 HOOK 0–5.6 -->
+  <div class="scene" data-s="0" data-e="5.6" data-nofadein="1">
+    <svg id="q" class="a ico" data-t="-1" data-fx="pop" width="230" height="230" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#F6C343"/><text x="50" y="70" text-anchor="middle" font-family="Inter" font-weight="900" font-size="62" fill="#0A1A33">?</text></svg>
+    <div class="h1 a" data-t="-1" data-fx="up">Si usted faltara<br><span class="gold">mañana…</span></div>
+    <div class="h2 a" data-t="1.75" data-fx="up">¿Su familia tendría <span class="hl"><i id="hoyline"></i>HOY</span><br>el dinero para<br>pagar su funeral?</div>
+  </div>
+
+  <!-- S2 QUOTE 5.6–9.3 -->
+  <div class="scene" data-s="5.6" data-e="9.3">
+    <div class="h3 a" data-t="5.75" data-fx="up">La mayoría me responde:</div>
+    <div class="card a" data-t="6.1" data-fx="pop" style="position:relative;padding:60px 56px;background:#fff;color:#0A1A33;border:none">
+      <div class="a" data-t="7.35" data-fx="fade" style="font-weight:900;font-size:88px;line-height:1.08">Mis hijos verán<br>cómo hacen</div>
+      <svg width="80" height="60" viewBox="0 0 80 60" style="position:absolute;left:120px;bottom:-56px"><path d="M0 0 L80 0 L10 60 Z" fill="#fff"/></svg>
+    </div>
+    <div class="a" data-t="6.4" data-fx="up" style="display:flex;gap:28px;margin-top:40px">
+      <svg width="420" height="150" viewBox="0 0 420 150">
+        <g fill="#AFC0DA"><circle cx="70" cy="45" r="32"/><path d="M14 150 q56 -80 112 0z"/>
+        <circle cx="210" cy="40" r="36"/><path d="M146 150 q64 -92 128 0z"/>
+        <circle cx="350" cy="45" r="32"/><path d="M294 150 q56 -80 112 0z"/></g></svg>
+    </div>
+  </div>
+
+  <!-- S3 RAZON 9.3–12.3 -->
+  <div class="scene" data-s="9.3" data-e="12.3">
+    <svg class="a ico" data-t="9.45" data-fx="pop" width="210" height="210" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="#2BB673"/><path d="M28 52 L44 67 L73 35" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="h1 a" data-t="9.5" data-fx="up">Y tienen razón</div>
+    <div class="h2 a" data-t="10.8" data-fx="up" style="color:var(--muted)">los hijos <span class="green">siempre</span><br>resuelven.</div>
+  </div>
+
+  <!-- S4 COMO 12.3–18.2 -->
+  <div class="scene" data-s="12.3" data-e="18.2" style="gap:30px">
+    <div class="h1 a" data-t="12.5" data-fx="up">El problema<br>es <span class="hl gold"><i id="comoline" style="background:#E5484D"></i>CÓMO</span></div>
+    <div class="card row a" data-t="13.95" data-fx="left">
+      <svg class="ico" width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#E5484D"/><text x="50" y="70" text-anchor="middle" font-family="Inter" font-weight="900" font-size="58" fill="#fff">$</text><path d="M66 22 l14 -10 M74 30 l16 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+      <div class="t">Pidiendo prestado</div></div>
+    <div class="card row a" data-t="15.4" data-fx="left">
+      <svg class="ico" width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#E5484D"/><path d="M28 46 h44 l-6 30 h-32z" fill="#fff"/><rect x="40" y="38" width="20" height="5" rx="2" fill="#fff"/><circle cx="50" cy="26" r="7" fill="#fff"/></svg>
+      <div class="t">Haciendo una colecta</div></div>
+    <div class="card row a" data-t="16.75" data-fx="left">
+      <svg class="ico" width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#E5484D"/><path d="M24 50 L50 26 L76 50 V76 H24Z" fill="#fff"/><rect x="43" y="56" width="14" height="20" fill="#E5484D"/></svg>
+      <div class="t">Vendiendo lo que tengan</div></div>
+  </div>
+
+  <!-- S5 48 HORAS 18.2–22.3 -->
+  <div class="scene" data-s="18.2" data-e="22.3">
+    <div class="h3 a" data-t="18.35" data-fx="up">Y todo en</div>
+    <div class="a" data-t="18.4" data-fx="pop" style="position:relative;width:520px;height:520px">
+      <svg width="520" height="520" viewBox="0 0 200 200" style="position:absolute;inset:0">
+        <circle cx="100" cy="100" r="88" stroke="rgba(255,255,255,.12)" stroke-width="16" fill="none"/>
+        <circle id="ring" cx="100" cy="100" r="88" stroke="#E5484D" stroke-width="16" fill="none" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="552.9" stroke-dashoffset="552.9"/></svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div id="n48" style="font-weight:900;font-size:210px;line-height:1">0</div>
+        <div style="font-weight:800;font-size:54px;letter-spacing:8px;color:var(--muted)">HORAS</div></div>
+    </div>
+    <div class="h2 a" data-t="20.25" data-fx="up">en el <span class="red">peor momento</span><br>de sus vidas</div>
+  </div>
+
+  <!-- S6 PESO 22.3–27.9 -->
+  <div class="scene" data-s="22.3" data-e="27.9" style="gap:20px">
+    <div class="h3 a" data-t="22.5" data-fx="up">Lo que de verdad le preocupa:</div>
+    <div class="h2 a" data-t="24.65" data-fx="up">No es <span class="strike">el funeral<i id="funstrike"></i></span></div>
+    <div class="h1 a" data-t="25.95" data-fx="up">Es dejarles<br>ese <span class="gold">PESO</span> encima</div>
+    <div style="position:relative;width:620px;height:360px">
+      <div id="weight6" style="position:absolute;left:150px;top:0;width:320px;opacity:0">
+        <svg width="320" height="190" viewBox="0 0 320 190"><path d="M120 40 a40 40 0 0 1 80 0" stroke="#5B6B85" stroke-width="16" fill="none"/><path d="M50 40 H270 L310 190 H10Z" fill="#2C3A52" stroke="#5B6B85" stroke-width="6"/><text x="160" y="140" text-anchor="middle" font-family="Inter" font-weight="900" font-size="60" fill="#F7F9FC">$ $ $</text></svg></div>
+      <svg id="fam6" width="620" height="170" viewBox="0 0 620 170" style="position:absolute;left:0;bottom:0;transform-origin:50% 100%">
+        <g fill="#AFC0DA"><circle cx="150" cy="50" r="34"/><path d="M90 170 q60 -96 120 0z"/><circle cx="310" cy="44" r="38"/><path d="M242 170 q68 -106 136 0z"/><circle cx="470" cy="50" r="34"/><path d="M410 170 q60 -96 120 0z"/></g></svg>
+    </div>
+  </div>
+
+  <!-- S7 PROGRAMA 27.9–34.3 -->
+  <div class="scene" data-s="27.9" data-e="34.3" style="gap:30px">
+    <div class="pill a" data-t="28.05" data-fx="pop">PROGRAMA DE</div>
+    <div class="h1 a gold" data-t="28.2" data-fx="up" style="margin-top:-10px">Gastos Finales</div>
+    <div style="position:relative;width:620px;height:300px">
+      <div id="weight7" style="position:absolute;left:150px;top:30px;width:320px">
+        <svg width="320" height="190" viewBox="0 0 320 190"><path d="M120 40 a40 40 0 0 1 80 0" stroke="#5B6B85" stroke-width="16" fill="none"/><path d="M50 40 H270 L310 190 H10Z" fill="#2C3A52" stroke="#5B6B85" stroke-width="6"/><text x="160" y="140" text-anchor="middle" font-family="Inter" font-weight="900" font-size="60" fill="#F7F9FC">$ $ $</text></svg></div>
+      <svg id="fam7" width="620" height="170" viewBox="0 0 620 170" style="position:absolute;left:0;bottom:0;transform-origin:50% 100%">
+        <g id="fam7g" fill="#AFC0DA"><circle cx="150" cy="50" r="34"/><path d="M90 170 q60 -96 120 0z"/><circle cx="310" cy="44" r="38"/><path d="M242 170 q68 -106 136 0z"/><circle cx="470" cy="50" r="34"/><path d="M410 170 q60 -96 120 0z"/></g></svg>
+    </div>
+    <div style="display:flex;gap:30px;width:100%">
+      <div class="card a" data-t="31.35" data-fx="pop" style="flex:1;border-color:#2BB673;background:rgba(43,182,115,.16)">
+        <div style="font-size:44px;font-weight:700;color:var(--muted)">Su familia recibe</div>
+        <div style="font-size:72px;font-weight:900;white-space:nowrap" class="green">EL DINERO</div></div>
+      <div class="card a" data-t="33.1" data-fx="pop" style="flex:1;position:relative;border-color:#E5484D;background:rgba(229,72,77,.12)">
+        <div style="font-size:44px;font-weight:700;color:var(--muted)">No</div>
+        <div style="font-size:72px;font-weight:900;white-space:nowrap" class="red"><span class="strike">LA FACTURA<i id="factstrike"></i></span></div></div>
+    </div>
+  </div>
+
+  <!-- S8 BENEFICIOS 34.3–38.8 -->
+  <div class="scene" data-s="34.3" data-e="38.8" style="gap:40px">
+    <div class="card row a" data-t="34.4" data-fx="left" style="border-color:#2BB673">
+      <svg class="ico" width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2BB673"/><rect x="30" y="24" width="40" height="52" rx="6" fill="#fff"/><path d="M38 50 l8 8 l16 -18" stroke="#2BB673" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="t" style="font-size:70px">Sin exámenes<br>médicos</div></div>
+    <div class="card row a" data-t="35.75" data-fx="left" style="border-color:#F6C343">
+      <svg class="ico" width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F6C343"/><path d="M56 16 L30 56 H48 L42 84 L70 42 H52Z" fill="#0A1A33"/></svg>
+      <div><div class="t" style="font-size:70px">Aprobación<br>inmediata*</div>
+      <div class="a" data-t="36.9" data-fx="fade" style="font-size:38px;font-weight:600;color:var(--muted);margin-top:10px">*en la mayoría de los casos</div></div></div>
+  </div>
+
+  <!-- S9 PRECIO 38.8–46.2 -->
+  <div class="scene" data-s="38.8" data-e="46.2" style="gap:36px">
+    <div class="h3 a" data-t="38.95" data-fx="up">Diseñados para personas con</div>
+    <div class="h1 a" data-t="39.6" data-fx="up"><span class="hl"><i id="fijoline"></i>ingresos fijos</span></div>
+    <div class="card a" data-t="42.5" data-fx="pop" style="padding:40px 70px;border-color:#F6C343;background:rgba(246,195,67,.12)">
+      <div style="font-size:52px;font-weight:700;color:var(--muted)">Podrían comenzar desde</div>
+      <div style="font-weight:900;font-size:190px;line-height:1.05" class="gold"><span id="p1">$1</span><span class="a" data-t="43.6" data-fx="fade"> – $2</span></div>
+      <div style="font-size:64px;font-weight:800">al día*</div></div>
+  </div>
+
+  <!-- S10 PRESENTACION 46.2–48.9 -->
+  <div class="scene" data-s="46.2" data-e="48.9">
+    <div class="a" data-t="46.3" data-fx="pop" style="width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,#F6C343,#E0A21B);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(246,195,67,.18)">
+      <span style="font-weight:900;font-size:130px;color:#0A1A33">NS</span></div>
+    <div class="h1 a" data-t="46.35" data-fx="up">Nerio Socorro</div>
+    <div class="h2 a gold" data-t="47.55" data-fx="up">Socorro Group</div>
+    <div class="h3 a" data-t="47.9" data-fx="fade" style="font-size:44px">Agente de seguros licenciado</div>
+  </div>
+
+  <!-- S11 CTA 48.9–fin -->
+  <div class="scene" data-s="48.9" data-e="99" style="gap:44px">
+    <div class="h1 a" data-t="49.1" data-fx="up">¿Usted <span class="gold">califica?</span></div>
+    <div class="wa a" id="wa" data-t="50.9" data-fx="pop">
+      <svg width="96" height="96" viewBox="0 0 100 100"><path d="M50 8 A42 42 0 0 0 14 72 L8 92 L29 86 A42 42 0 1 0 50 8Z" fill="#fff"/><path d="M36 30 c-4 2 -6 8 -3 14 c5 10 13 18 23 22 c6 3 11 0 13 -4 l-8 -6 l-5 4 c-6 -3 -11 -8 -14 -14 l4 -5z" fill="#2BB673"/></svg>
+      <span>Escríbame por<br>WhatsApp</span></div>
+    <div id="phone" class="h2 a" data-t="51.3" data-fx="up"></div>
+    <div class="stamp a" data-t="52.55" data-fx="pop">SIN COMPROMISO</div>
+  </div>
+
+  <div id="subs"><div id="subbox"></div></div>
+  <div id="disc">Seguro de vida privado de gastos finales. No afiliado al gobierno ni a ninguna agencia federal. Costo, beneficios y aprobación dependen de edad, salud y estado. *Sujeto a aprobación.</div>
+</div>
+
+<script>
+const CONFIG = { whatsapp: "" }; // [EDITABLE] ej: "(713) 000-0000" — vacío = se oculta
+const TOTAL = 56.0;
+const SEGS = [
+ [0.32,1.38,"¿Si usted faltara mañana,"],
+ [1.77,4.93,"su familia tendría hoy el dinero en la mano para pagar su funeral?"],
+ [5.76,6.87,"La mayoría me responde:"],
+ [7.40,8.88,"«Mis hijos verán cómo hacen»."],
+ [9.51,10.28,"Y tienen razón:"],
+ [10.81,12.03,"los hijos siempre resuelven."],
+ [12.53,13.44,"El problema es cómo:"],
+ [13.99,14.95,"pidiendo prestado,"],
+ [15.41,16.44,"haciendo una colecta,"],
+ [16.77,17.92,"vendiendo lo que tengan…"],
+ [18.40,19.97,"y todo en 48 horas,"],
+ [20.27,21.83,"en el peor momento de sus vidas."],
+ [22.54,24.18,"Eso es lo que de verdad le preocupa a usted."],
+ [24.69,25.53,"No es el funeral:"],
+ [26.00,27.40,"es dejarles ese peso encima."],
+ [28.08,31.08,"El Programa de Gastos Finales existe para quitarles ese peso:"],
+ [31.36,32.90,"su familia recibe el dinero,"],
+ [33.17,33.96,"no la factura."],
+ [34.44,38.29,"Sin exámenes médicos y con aprobación inmediata en la mayoría de los casos."],
+ [38.96,41.99,"Estos planes están diseñados para personas con ingresos fijos,"],
+ [42.52,45.89,"y podrían comenzar desde $1 o $2 al día."],
+ [46.35,47.32,"Soy Nerio Socorro,"],
+ [47.57,48.35,"de Socorro Group."],
+ [49.15,50.63,"Si quiere saber si usted califica,"],
+ [50.96,51.99,"escríbame por WhatsApp."],
+ [52.58,53.55,"Sin compromiso."]
+];
+// word timings: distribute segment time by word length, then split into short chunks (max ~6 words / 30 chars)
+const SEGW=[];
+SEGS.forEach(([s,e,txt])=>{
+  const words=txt.split(" "); const w=words.map(x=>x.replace(/[^\p{L}\p{N}$]/gu,"").length+1.5);
+  const tot=w.reduce((a,b)=>a+b,0); let acc=s;
+  const ws=words.map((x,i)=>{const o={x,ws:acc}; acc+=(e-s)*w[i]/tot; o.we=acc; return o;});
+  let cur=[];
+  const flush=()=>{ if(cur.length){SEGW.push({s:cur[0].ws,e:cur[cur.length-1].we,words:cur}); cur=[];} };
+  ws.forEach((o,i)=>{ const len=cur.map(c=>c.x).join(" ").length;
+    if(cur.length>=5 || (cur.length && len+o.x.length>24 && ws.length-i>1)) flush(); cur.push(o); });
+  flush();
+});
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eOut=x=>1-Math.pow(1-x,3);
+const eBack=x=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const prog=(t,t0,d)=>clamp((t-t0)/d);
+const $=id=>document.getElementById(id);
+const scenes=[...document.querySelectorAll(".scene")];
+const anims=[...document.querySelectorAll(".a")];
+if(CONFIG.whatsapp) $("phone").textContent=CONFIG.whatsapp; else $("phone").style.display="none";
+let curSeg=-2;
+
+function render(t){
+  $("progress").style.width=(100*clamp(t/53.6))+"%";
+  $("bg").style.setProperty("--gx",(50+18*Math.sin(t*0.25))+"%");
+  $("bg").style.setProperty("--gy",(30+8*Math.cos(t*0.21))+"%");
+  for(const sc of scenes){
+    const s=+sc.dataset.s,e=+sc.dataset.e;
+    let o = sc.dataset.nofadein? 1 : prog(t,s,0.3);
+    o*= 1-prog(t,e-0.3,0.3);
+    sc.style.opacity=o; sc.style.visibility=o>0?"visible":"hidden";
+    const z=1+0.035*prog(t,s,Math.min(e,TOTAL)-s);
+    sc.style.transform=`scale(${z})`;
+  }
+  for(const el of anims){
+    const t0=+el.dataset.t; const d=+(el.dataset.d||0.5); const p=prog(t,t0,d);
+    const fx=el.dataset.fx; let tr="",op=1;
+    if(fx==="up"){const e=eOut(p);tr=`translateY(${(1-e)*70}px)`;op=e;}
+    else if(fx==="pop"){const e=eBack(p);tr=`scale(${0.3+0.7*e})`;op=clamp(p*2.5);}
+    else if(fx==="left"){const e=eOut(p);tr=`translateX(${-(1-e)*140}px)`;op=e;}
+    else if(fx==="fade"){op=eOut(p);}
+    if(el.id==="q") tr+=` scale(${1+0.05*Math.sin(t*5)})`;
+    if(el.id==="wa" && t>51.6){const k=(t-51.6)%1.3/1.3; tr+=` scale(${1+0.045*Math.sin(Math.PI*k)})`; el.style.boxShadow=`0 0 0 ${k*40}px rgba(43,182,115,${0.5*(1-k)}),0 24px 50px rgba(0,0,0,.4)`;}
+    if(el.classList.contains("stamp")) tr+=" rotate(-6deg)";
+    el.style.transform=tr; el.style.opacity=op;
+  }
+  // specials
+  $("hoyline").style.width=`calc(${eOut(prog(t,2.6,0.5))*100}% + 12px)`;
+  $("comoline").style.width=`calc(${eOut(prog(t,13.1,0.4))*100}% + 12px)`;
+  $("fijoline").style.width=`calc(${eOut(prog(t,41.0,0.6))*100}% + 12px)`;
+  $("funstrike").style.width=`calc(${eOut(prog(t,25.25,0.35))*100}% + 20px)`;
+  $("factstrike").style.width=`calc(${eOut(prog(t,33.55,0.35))*100}% + 20px)`;
+  const c=eOut(prog(t,18.5,1.4)); $("n48").textContent=Math.round(48*c);
+  $("ring").setAttribute("stroke-dashoffset",552.9*(1-c));
+  // weight drop S6
+  const wd=prog(t,26.1,0.55); const wy=-260+260*(wd<1? wd*wd : 1);
+  $("weight6").style.opacity=clamp((t-26.0)*6); $("weight6").style.transform=`translateY(${wy}px)`;
+  const impact=t>26.65?Math.max(0.9,1-0.1*clamp((t-26.65)*8)):1;
+  $("fam6").style.transform=`scaleY(${impact})`;
+  // weight lift S7
+  const wl=eOut(prog(t,29.4,1.2));
+  $("weight7").style.transform=`translateY(${-wl*380}px) rotate(${wl*-8}deg)`; $("weight7").style.opacity=1-wl;
+  $("fam7").style.transform=`scaleY(${0.9+0.1*wl})`;
+  $("fam7g").setAttribute("fill", wl>0.5?"#2BB673":"#AFC0DA");
+  // price pop
+  $("p1").style.display="inline-block";
+  $("disc").style.opacity=clamp((t-28.0)*3);
+  // subtitles
+  let i=0; for(let k=0;k<SEGW.length;k++){ if(t>=SEGW[k].s-0.12) i=k; }
+  if(t>54.8) i=-1;
+  const box=$("subbox");
+  if(i!==curSeg){curSeg=i; box.innerHTML= i<0?"":SEGW[i].words.map(w=>`<span>${w.x}</span>`).join(" "); box.style.visibility=i<0?"hidden":"visible";}
+  if(i>=0){
+    const sp=box.children; const sg=SEGW[i];
+    sg.words.forEach((w,k)=>{sp[k].className = t>=w.we? "said" : (t>=w.ws-0.05? "now":"");});
+    if(t>=sg.e) [...sp].forEach(s=>s.className="said");
+    const pp= i===0?1:eOut(prog(t,sg.s-0.12,0.18)); box.style.transform=`scale(${0.94+0.06*pp})`; box.style.opacity=0.4+0.6*pp;
+  }
+}
+window.render=render; window.TOTAL=TOTAL;
+render(0);
+</script>
+</body>
+</html>
