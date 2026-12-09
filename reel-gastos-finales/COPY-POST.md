@@ -32,6 +32,7 @@ Planes para personas con ingresos fijos, hasta los 85 años.
 | | Versión A | Versión B |
 |---|---|---|
 | Archivo | `reel-gastos-finales-A-hook-funeral.mp4` | `reel-gastos-finales-B-hook-8000.mp4` |
+| Voz | Clon natural (nuevo audio) | Clon natural (nuevo audio) |
 | Hook en pantalla | ¿QUIÉN PAGA SU FUNERAL? | ¿SU FAMILIA TIENE $8,000 HOY? |
 | Ángulo | Emocional / responsabilidad | Número concreto / urgencia financiera |
 | Portada | `portada-A.jpg` | `portada-B.jpg` |
