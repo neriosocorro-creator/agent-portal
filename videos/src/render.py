@@ -307,7 +307,7 @@ def draw_subs(base, t, subs, cy=1400):
             return
 
 # ---------------------------------------------------------------- logo
-LOGO = Image.open(os.path.join(BASE, 'assets', 'sg_logo.png')).convert('RGBA')
+LOGO = Image.open(os.path.join(BASE, 'assets', 'sg_logo_hd.png')).convert('RGBA')
 def logo(wd):
     return cached(('logo', wd), lambda: LOGO.resize((wd, int(LOGO.height * wd / LOGO.width)), Image.LANCZOS))
 
@@ -530,15 +530,16 @@ def scene(L, t):
     # ---------- 11 PRESENTACIÓN
     if t < 68.75:
         p = eob(prog(t, 65.8, .5))
-        lg = logo(720)
+        lsc = 0.75 + 0.25 * p
+        lg = logo(int(720 * lsc) // 2 * 2)
         sh = prog(t, 66.1, 1.2)
         if 0 < sh < 1: lg = shimmer(lg, sh)
-        put(L, glow(lg, 40, GOLD, 0.45) if False else lg, W / 2, 620, 0.75 + 0.25 * p, clamp(prog(t, 65.8, .25)))
+        put(L, lg, W / 2, 620, 1, clamp(prog(t, 65.8, .25)))
         put(L, timg('NERIO SOCORRO', 92, IVORY), W / 2, 1010, 1, prog(t, 66.1, .3))
         put(L, timg('ASESOR FINANCIERO · SOCORRO GROUP', 34, GOLDL, 'Bold', track=3), W / 2, 1090, 1, prog(t, 67.5, .3))
         return 'logo'
     # ---------- 12 CTA FINAL
-    put(L, logo(400), W / 2, 250, 0.8 + 0.2 * eob(prog(t, 68.75, .4)))
+    put(L, logo(int(400 * (0.8 + 0.2 * eob(prog(t, 68.75, .4)))) // 2 * 2), W / 2, 250)
     put(L, timg('¿QUIERES SABER', 72, IVORY), W / 2, 470, 1, prog(t, 68.8, .2))
     put(L, glow(timg('SI CALIFICAS?', 112, 'gold'), key='calif'), W / 2, 575, 1 + 0.2 * (1 - eo(prog(t, 69.45, .25))), prog(t, 69.45, .12))
     chips = [('GRATIS', 71.7), ('EN ESPAÑOL', 72.6), ('SIN COMPROMISO', 73.6)]
@@ -563,9 +564,8 @@ def scene(L, t):
     if t >= 74.4:
         q = prog(t, 74.4, .4)
         put(L, timg('WhatsApp · Llamada · Mensaje de texto', 40, GOLDL, 'SemiBold'), W / 2, 1330, 1, q)
-        put(L, timg('Licenciado en TX · FL · CA · IN · OH · VA · MI · NM', 32, IVORY, 'Regular'), W / 2, 1400, 1, q)
-        put(L, timg('Nerio Socorro, agente de seguros licenciado. Socorro Group.', 24, GRAPH, 'Regular'), W / 2, 1470, 1, q)
-        put(L, timg('Planes sujetos a calificación, suscripción y disponibilidad por estado.', 24, GRAPH, 'Regular'), W / 2, 1503, 1, q)
+        put(L, timg('Nerio Socorro, agente de seguros licenciado. Socorro Group.', 24, GRAPH, 'Regular'), W / 2, 1410, 1, q)
+        put(L, timg('Planes sujetos a calificación, suscripción y disponibilidad por estado.', 24, GRAPH, 'Regular'), W / 2, 1443, 1, q)
     return 'cta'
 
 CUTS = [4.5, 6.8, 9.8, 15.6, 23.8, 27.6, 37.3, 38.2, 50.3, 60.4, 63.0, 65.8, 68.75]

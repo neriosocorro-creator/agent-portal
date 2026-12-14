@@ -6,6 +6,7 @@ Usar en TODA pieza (video, carrusel, ads, PDF, landing) salvo indicación contra
 ## Datos de contacto
 - Marca: **SOCORRO GROUP** (nombre institucional). Asesor: Nerio Socorro.
 - Web: **socorrogroupUS.com**
+- No mostrar licencias por estado en piezas de contenido.
 - Teléfono / WhatsApp: **(832) 577-2305**
 - Firma de marca: *Forma. Activa. Lidera.*
 
@@ -30,7 +31,8 @@ Usar en TODA pieza (video, carrusel, ads, PDF, landing) salvo indicación contra
 
 ## Logo
 - Monograma **SG.** dorado metálico + "socorro group". Avatar: SG sobre negro mate, sin foto, margen ≥12%.
-- `sg-logo-oro-original.jpg` (fondo cuadriculado falso) · `sg-logo-oro-recorte.png` (recorte con transparencia).
+- `sg-logo-oro-original.jpg` (fondo cuadriculado falso, 1024 px).
+- `sg-logo-oro-hd.png` — **usar este**: upscale 4× con Real-ESRGAN + recorte con transparencia (≈2540×1780 px).
 - Pendiente: PNG/SVG oficial con transparencia real [EDITABLE].
 
 ## Personalidad y voz
