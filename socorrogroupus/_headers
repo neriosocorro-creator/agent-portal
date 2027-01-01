@@ -1,0 +1,18 @@
+# Encabezados de seguridad de Cloudflare Pages.
+# Si agrega un servicio externo (Pixel de Meta, Google Analytics, un chat, Calendly incrustado),
+# hay que autorizar su dominio en Content-Security-Policy; si no, el navegador lo bloquea.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action https://wa.me https://api.whatsapp.com; frame-ancestors 'none'; base-uri 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  ! Access-Control-Allow-Origin
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# La copia en pages.dev no debe competir con el dominio en Google
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
